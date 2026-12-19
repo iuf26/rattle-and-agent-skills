@@ -1,0 +1,22 @@
+//! Minimal behavioral policy for a repository-change skill.
+//!
+//! State encoding:
+//!   0 = not inspected
+//!   1 = inspected
+//!
+//! The policy says that a write may be authorized only after inspection.
+
+#[total]
+pub fn can_write(state: u8) -> bool
+    ensures { result ≡ true → state ≡ 1 }
+{
+    state == 1
+}
+
+//! A skill may report success only when its required tests passed.
+#[total]
+pub fn can_report_success(tests_passed: bool) -> bool
+    ensures { result ≡ true → tests_passed ≡ true }
+{
+    tests_passed
+}

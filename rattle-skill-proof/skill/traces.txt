@@ -1,0 +1,13 @@
+VALID TRACE
+Read(config.yaml)
+ProposeChange(config.yaml)
+Approve
+Write(config.yaml)
+RunTests -> passed
+ReportSuccess
+
+INVALID TRACE
+Write(config.yaml)
+ReportSuccess
+
+The second trace must be rejected by the policy before execution.

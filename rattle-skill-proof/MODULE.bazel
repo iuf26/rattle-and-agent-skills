@@ -1,0 +1,4 @@
+module(name = "rattle_skill_proof")
+
+# The Docker image supplies the Rattle module through --override_module.
+bazel_dep(name = "rattle")

@@ -1,0 +1,9 @@
+//! Deliberately unsafe policy: it authorizes writes in every state.
+//! The contract says an allowed write requires state == 1, so Rattle must reject it.
+
+#[total]
+pub fn can_write(state: u8) -> bool
+    ensures { result ≡ true → state ≡ 1 }
+{
+    true
+}
