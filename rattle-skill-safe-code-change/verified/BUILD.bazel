@@ -7,6 +7,6 @@ rattle_library(
 
 rattle_binary(
     name = "policy_gate",
-    deps = [":verified_policy"],
+    deps = [":verified_policy", "@rattle//library/std"],
     srcs = ["src/main.rt"],
 )
