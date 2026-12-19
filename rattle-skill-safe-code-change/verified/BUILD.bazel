@@ -1,6 +1,12 @@
-load("@rattle//bazel:rules.bzl", "rattle_library")
+load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_library")
 
 rattle_library(
     name = "verified_policy",
     srcs = ["src/lib.rt"],
+)
+
+rattle_binary(
+    name = "policy_gate",
+    deps = [":verified_policy"],
+    srcs = ["src/main.rt"],
 )

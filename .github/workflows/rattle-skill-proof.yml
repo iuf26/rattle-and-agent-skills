@@ -27,7 +27,7 @@ jobs:
           version: "0.1.0"
 
       - name: Compile and prove the safe policy
-        run: bazel build //verified:verified_policy
+        run: bazel build //verified:policy_gate
 
       - name: Confirm the unsafe policy is rejected
         shell: bash
@@ -41,6 +41,17 @@ jobs:
             exit 1
           fi
           echo "Expected failure: Rattle rejected the unsafe policy"
+
+      - name: Smoke-test the compiled policy gate
+        shell: bash
+        run: |
+          set +e
+          bazel-bin/verified/policy_gate 0 > /tmp/deny.txt
+          denied=$?
+          set -e
+          test "$denied" -ne 0
+          test "$(cat /tmp/deny.txt)" = "deny"
+          test "$(bazel-bin/verified/policy_gate 1)" = "allow"
 
       - name: Upload compiled policy artifacts
         if: success()

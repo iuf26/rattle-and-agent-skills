@@ -1,0 +1,26 @@
+#![targets("x86_64-linux")]
+#![total(derives)]
+
+use verified_policy::can_write;
+use std::env;
+use std::io::{self, Write};
+use std::process::ExitCode;
+
+#[unconfined]
+fn main() -> ExitCode {
+    let mut args = env::try_args().unwrap();
+    args.next();
+
+    let state = match args.next() {
+        Some(value) if value == "1" => 1,
+        _ => 0,
+    };
+
+    if can_write(state) {
+        let _ = io::stdout().write_all(b"allow\n");
+        ExitCode::SUCCESS
+    } else {
+        let _ = io::stdout().write_all(b"deny\n");
+        ExitCode::FAILURE
+    }
+}
