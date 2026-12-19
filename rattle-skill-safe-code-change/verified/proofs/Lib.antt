@@ -1,1 +1,10 @@
-from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from RattleGenerated.Prelude use ThisTarget
+
+mod proofs ⦃this_target : ThisTarget⦄ where
+    from Rattle.verified_policy.crate.needs use can_write-returns-goal
+    pub can_write-returns {𝓁} : can_write-returns-goal {𝓁}
+    can_write-returns known = grind_qf
+
+    from Rattle.verified_policy.crate.needs use can_report_success-returns-goal
+    pub can_report_success-returns {𝓁} : can_report_success-returns-goal {𝓁}
+    can_report_success-returns known = grind_qf
