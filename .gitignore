@@ -1,0 +1,5 @@
+# Rattle/Bazel generated outputs
+**/bazel-bin/
+**/bazel-out/
+**/bazel-testlogs/
+**/bazel-*/

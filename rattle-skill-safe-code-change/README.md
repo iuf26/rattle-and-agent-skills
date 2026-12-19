@@ -35,7 +35,7 @@ docker run --rm -it --platform linux/amd64 \
 Inside the container:
 
 ```sh
-cd /workspace/rattle-skill-proof
+cd /workspace/rattle-skill-safe-code-change
 echo 'common --override_module=rattle=/opt/rattle/rattle' >> ~/.bazelrc
 bazel build //verified:verified_policy
 bazel build //rejected:rejected_policy   # expected to fail

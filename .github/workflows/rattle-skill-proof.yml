@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "rattle-skill-proof/**"
+      - "rattle-skill-safe-code-change/**"
       - ".github/workflows/rattle-skill-proof.yml"
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     defaults:
       run:
-        working-directory: rattle-skill-proof
+        working-directory: rattle-skill-safe-code-change
 
     steps:
       - name: Check out the experiment
@@ -41,3 +41,11 @@ jobs:
             exit 1
           fi
           echo "Expected failure: Rattle rejected the unsafe policy"
+
+      - name: Upload compiled policy artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rattle-verified-policy
+          path: rattle-skill-safe-code-change/bazel-bin/verified/**
+          if-no-files-found: error
